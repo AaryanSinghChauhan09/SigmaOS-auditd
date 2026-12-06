@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# sigmaos-auditd — audit log inspection for SigmaOS.
+# auditctl/ausearch wrapper: daemon status, recent events, key watches.
+# Inspired by Debian's auditd tooling and GNOME Logs' audit view.
+#
+# Commands:
+#   sigmaos-auditd status       Show auditd state and backlog
+#   sigmaos-auditd recent [N]   Show last N audit events (default 20)
+#   sigmaos-auditd watch PATH   Add an audit watch on PATH (needs root)
+#   sigmaos-auditd unwatched    List current watches
+#   -h, --help                  Show this help
+#
+# Exit code: 0 ok, 1 usage error, 2 audit tools missing.
+
+set -u
+PROG="sigmaos-auditd"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+AUDITCTL="${SIGMAOS_AUDIT_AUDITCTL:-auditctl}"
+AUSEARCH="${SIGMAOS_AUDIT_AUSEARCH:-ausearch}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  status           Show auditd status and backlog
+  recent [N]       Show last N events (default 20)
+  watch PATH       Add a watch: -w PATH -p rwxa -k sigmaos
+  unwatched        List watches matching key 'sigmaos'
+  -h, --help       Show this help
+EOF
+}
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+cmd_status() {
+    have "$AUDITCTL" || { echo "$PROG: auditctl not found (audit package required)" >&2; return 2; }
+    "$AUDITCTL" -s 2>/dev/null || echo "auditctl -s failed — is auditd running?"
+    echo
+    echo "== Recent AVC/denials =="
+    "$AUSEARCH" -m avc,user_avc,selinux_err -ts recent 2>/dev/null | tail -10 || true
+}
+
+cmd_recent() {
+    local n="${1:-20}"
+    [[ "$n" =~ ^[0-9]+$ ]] || n=20
+    have "$AUSEARCH" || { echo "$PROG: ausearch not found" >&2; return 2; }
+    "$AUSEARCH" -i -ts recent 2>/dev/null | tail -n "$n" || \
+        journalctl -u auditd --no-pager -n "$n" 2>/dev/null || \
+        tail -n "$n" /var/log/audit/audit.log 2>/dev/null || \
+        { echo "$PROG: no audit log readable" >&2; return 2; }
+}
+
+cmd_watch() {
+    local path="${1:-}"
+    [[ -z "$path" ]] && { echo "Usage: $PROG watch PATH" >&2; return 1; }
+    have "$AUDITCTL" || { echo "$PROG: auditctl not found" >&2; return 2; }
+    [[ -e "$path" ]] || { echo "$PROG: no such path: $path" >&2; return 1; }
+    "$SUDO" "$AUDITCTL" -w "$path" -p rwxa -k sigmaos && \
+        echo "Watching $path (key=sigmaos). View with: $PROG recent"
+}
+
+cmd_unwatched() {
+    have "$AUDITCTL" || { echo "$PROG: auditctl not found" >&2; return 2; }
+    "$AUDITCTL" -l 2>/dev/null | grep -E 'sigmaos|key=' | head -20 || \
+        echo "(no watches listed)"
+}
+
+case "${1:-status}" in
+    status)    cmd_status ;;
+    recent)    shift; cmd_recent "$@" ;;
+    watch)     shift; cmd_watch "$@" ;;
+    unwatched|list) cmd_unwatched ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
