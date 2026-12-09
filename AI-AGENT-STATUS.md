@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Shell tool(s): sigmaos-auditd
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (13 minutes ago)
+- **Last commit:** docs: add Debian packaging/policy rules to agent status (8 minutes ago)
 - **Working tree:** clean
 
 ## Connection status
