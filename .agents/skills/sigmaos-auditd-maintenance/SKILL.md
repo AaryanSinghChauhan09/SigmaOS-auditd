@@ -1,6 +1,6 @@
 ---
 name: sigmaos-auditd-maintenance
-description: Maintain SigmaOS-auditd (sigmaos): System audit inspection — auditctl/ausearch wrapper: status, recent events, file watches.
+description: "Maintain SigmaOS-auditd (sigmaos): System audit inspection — auditctl/ausearch wrapper: status, recent events, file watches."
 ---
 
 # SigmaOS-auditd Maintenance & Parity Skill
