@@ -1,6 +1,7 @@
 # Changelog
 
-## [0.1.0] - 2026-12-06
+## Unreleased
 
 ### Added
-- Initial SigmaOS auditd component
+
+- initial auditd component (2026-12-06, `b29eb60`)
