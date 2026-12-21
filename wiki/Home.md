@@ -4,7 +4,7 @@ System audit inspection — auditctl/ausearch wrapper: status, recent events, fi
 
 ## Overview
 
-`SigmaOS-auditd` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-auditd` — System audit inspection — auditctl/ausearch wrapper: status, recent events, file watches. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
