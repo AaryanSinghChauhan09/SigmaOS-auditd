@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-auditd
 - **Description:** System audit inspection — auditctl/ausearch wrapper: status, recent events, file watches.
-- **Implementation:** Shell tool(s): sigmaos-auditd
+- **Implementation:** shell tool(s): `sigmaos-auditd`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
