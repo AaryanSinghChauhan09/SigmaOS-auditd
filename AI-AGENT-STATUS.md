@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 2 shell script(s), ~112 LOC + shell tool(s): `sigmaos-auditd`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(skill): sync skills/ mirror with filled .agents status (2026-12-21)
+- **Last commit:** docs: normalize provides formatting to generator convention (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
