@@ -8,6 +8,7 @@ kind = "system_tool"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-auditd"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "System audit inspection — auditctl/ausearch wrapper: status, recent events, file watches."
 
