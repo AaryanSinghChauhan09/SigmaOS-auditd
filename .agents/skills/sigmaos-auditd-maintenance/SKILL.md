@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-auditd` code, tests, manifests, or do
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "sigmait" |
+| **Provides** | "security_audit" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
