@@ -2,7 +2,7 @@
 
 - **Description:** System audit inspection — auditctl/ausearch wrapper: status, recent events, file watches.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-auditd`
 - **Tests:** `tests/` present
 - **Provides:** `security_audit`
