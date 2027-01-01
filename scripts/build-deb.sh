@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: System audit inspection — auditctl/ausearch wrapper
- System audit inspection — auditctl/ausearch wrapper
+ SigmaOS component: System audit inspection — auditctl/ausearch wrapper
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
