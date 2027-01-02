@@ -1,0 +1,1 @@
+**SigmaOS-auditd** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-auditd) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-auditd/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
