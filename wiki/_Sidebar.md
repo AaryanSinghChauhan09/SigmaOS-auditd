@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [auditd_Wiki](auditd_Wiki.md) — SigmaOS-auditd Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-auditd — Development Plan
 
 ## Fleet
 
